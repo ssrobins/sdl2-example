@@ -18,15 +18,6 @@ android {
         }
     }
 
-    // applicationVariants was removed in AGP 9; use the variant API instead
-    androidComponents {
-        onVariants { variant ->
-            variant.outputs.each { output ->
-                output.outputFileName.set("${target_name}_${PROJECT_VERSION}_Android_${ANDROID_ABI}.apk")
-            }
-        }
-    }
-
     lintOptions {
         // Work around false positive linter error:
         // Error: MainActivity must extend android.app.Activity [Instantiatable]
@@ -45,7 +36,7 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
         }
     }

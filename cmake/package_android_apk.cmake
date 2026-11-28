@@ -33,8 +33,10 @@ function(gradle_build component)
     endif()
 
     string(TOLOWER ${CPACK_BUILD_CONFIG} build_config_lower)
-    set(apk_path "${CPACK_TEMPORARY_DIRECTORY}/${component}/app/build/outputs/apk/${build_config_lower}/${package_name}_${CPACK_ANDROID_ABI}.apk")
-    file(COPY ${apk_path} DESTINATION ${CPACK_PACKAGE_DIRECTORY})
+    # The Android Gradle Plugin names the output app-<config>.apk; rename it to the package name
+    set(apk_dir "${CPACK_TEMPORARY_DIRECTORY}/${component}/app/build/outputs/apk/${build_config_lower}")
+    set(apk_path "${apk_dir}/app-${build_config_lower}.apk")
+    file(COPY_FILE ${apk_path} "${CPACK_PACKAGE_DIRECTORY}/${package_name}_${CPACK_ANDROID_ABI}.apk")
 endfunction(gradle_build)
 
 
