@@ -30,11 +30,11 @@ jobs:
           - name: androidarm64
             os: ubuntu-22.04
           - name: ios
-            os: macos-14
+            os: macos-15
           - name: linux
             os: ubuntu-22.04
           - name: macos
-            os: macos-14
+            os: macos-15
           - name: windows
             os: windows-2022
     steps:
@@ -116,7 +116,7 @@ jobs:
 
       - name: Set Xcode version
         if: matrix.name == 'ios' || matrix.name == 'macos'
-        run: sudo xcode-select --switch /Applications/Xcode_15.2.app/Contents/Developer
+        run: sudo xcode-select --switch /Applications/Xcode_16.4.app/Contents/Developer
 
       - name: Install required Linux packages
         if: contains(matrix.name, 'android') || matrix.name == 'linux'
@@ -149,6 +149,10 @@ jobs:
         run: |
           cmake --build --preset=${{ matrix.name }}Debug
           cmake --build --preset=${{ matrix.name }}Release
+
+      - name: Use Gradle wrapper for Android builds
+        if: contains(matrix.name, 'android')
+        run: echo "PATH=$(pwd)/android/gradle/wrapper:$PATH" >> $GITHUB_ENV
 
       - name: Package
         run: |
