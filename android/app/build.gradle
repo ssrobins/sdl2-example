@@ -16,10 +16,13 @@ android {
             // Limiting to a smaller set of ABIs to save time while testing:
             abiFilters "${ANDROID_ABI}"
         }
+    }
 
-        applicationVariants.all { variant ->
-            variant.outputs.all {
-                outputFileName = "${target_name}_${PROJECT_VERSION}_Android_${ANDROID_ABI}.apk"
+    // applicationVariants was removed in AGP 9; use the variant API instead
+    androidComponents {
+        onVariants { variant ->
+            variant.outputs.each { output ->
+                output.outputFileName.set("${target_name}_${PROJECT_VERSION}_Android_${ANDROID_ABI}.apk")
             }
         }
     }
